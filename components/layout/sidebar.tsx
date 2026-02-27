@@ -24,11 +24,15 @@ const nav = [
   { href: "/dashboard/insights", label: "AI Insights", icon: Lightbulb },
 ];
 
-export function Sidebar() {
+type SidebarProps = {
+  onNavigate?: () => void;
+};
+
+export function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-56 flex-col border-r border-border/80 bg-card shadow-sm">
+    <aside className="flex h-full w-56 flex-col border-r border-border/80 bg-card shadow-sm md:w-56">
       <div className="flex h-14 items-center border-b border-border/80 px-4">
         <Link
           href="/dashboard"
@@ -53,8 +57,9 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={onNavigate}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                "flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
                 isActive
                   ? "bg-gradient-to-r from-primary/90 to-violet-500/90 text-white shadow-sm"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
